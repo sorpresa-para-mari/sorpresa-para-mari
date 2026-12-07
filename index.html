@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños, Mari ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffe1eb,#fff0f5,#fce4ec);
+ color:#78475b;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+section{
+ padding:55px 20px;
+ max-width:850px;
+ margin:auto;
+}
+
+h1{
+ font-size:clamp(35px,8vw,58px);
+ color:#d65e8c;
+}
+
+h2{color:#cf6b91}
+
+p{
+ line-height:1.9;
+ font-size:17px;
+}
+
+button{
+ background:#d96794;
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:14px 28px;
+ font-size:16px;
+ cursor:pointer;
+ margin:10px;
+ box-shadow:0 5px 15px #d9679444;
+}
+
+input{
+ padding:14px;
+ border:2px solid #e7a2bc;
+ border-radius:25px;
+ text-align:center;
+ font-size:18px;
+ width:220px;
+}
+
+.card{
+ background:#ffffffc9;
+ border-radius:25px;
+ padding:30px;
+ margin:22px auto;
+ box-shadow:0 8px 25px #b66c8522;
+}
+
+#main{display:none}
+#message{display:none}
+#wrong{color:#d14e75}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+ margin-top:25px;
+}
+
+.photo{
+ background:#fff0f5;
+ border:2px dashed #df8eac;
+ border-radius:18px;
+ overflow:hidden;
+ min-height:190px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.photo img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+}
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ animation:float 7s linear infinite;
+ pointer-events:none;
+ z-index:0;
+}
+
+@keyframes float{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+footer{
+ padding:35px;
+ color:#bd7290;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CODIGO SECRETO -->
+
+<div id="lock">
+<section>
+
+ <div style="font-size:65px">🎂💗</div>
+
+ <h1>Feliz cumpleaños, Mari</h1>
+
+ <div class="card">
+
+  <h2>Una sorpresa para ti...</h2>
+
+  <p>
+  Hay algo especial que preparé con mucho cariño.
+  Pero primero necesito que descubras nuestro código secreto. 💌
+  </p>
+
+  <input id="password" type="password"
+  placeholder="Código secreto">
+
+  <br>
+
+  <button onclick="unlock()">
+  Abrir mi sorpresa ❤️
+  </button>
+
+  <p id="wrong"></p>
+
+ </div>
+</section>
+</div>
+
+
+<!-- PAGINA PRINCIPAL -->
+
+<div id="main">
+
+<!-- REPRODUCTOR DE MUSICA -->
+
+<section>
+
+ <div class="card">
+
+  <h2>🎹 Una melodía para ti</h2>
+
+  <p>
+  Quiero que disfrutes esta pequeña sorpresa
+  con una música especial. ❤️
+  </p>
+
+  <audio id="music" loop preload="auto">
+   <source src="musica.mp3" type="audio/mpeg">
+   Tu navegador no puede reproducir este audio.
+  </audio>
+
+  <button onclick="toggleMusic()" id="musicBtn">
+  🎵 Reproducir música
+  </button>
+
+  <p id="musicError" style="font-size:13px"></p>
+
+ </div>
+
+</section>
+
+
+<!-- BIENVENIDA -->
+
+<section>
+
+ <div style="font-size:65px">🌷✨</div>
+
+ <h1>¡Feliz cumpleaños, Mari!</h1>
+
+ <p>Hoy quiero regalarte algo diferente...</p>
+
+ <p>Una pequeña sorpresa hecha pensando en ti. ❤️</p>
+
+ <button onclick="goTo('photos')">
+ Descubrir mi sorpresa 💗
+ </button>
+
+</section>
+
+
+<!-- FOTOGRAFIAS -->
+
+<section id="photos">
+
+ <div class="card">
+
+  <h2>Unos recuerdos especiales 📸</h2>
+
+  <p>Porque los momentos bonitos merecen ser recordados.</p>
+
+  <div class="gallery">
+
+   <div class="photo">
+    <img src="foto1.jpg" alt="Nuestra primera foto">
+   </div>
+
+   <div class="photo">
+    <img src="foto2.jpg" alt="Un recuerdo especial">
+   </div>
+
+   <div class="photo">
+    <img src="foto3.jpg" alt="Un momento bonito">
+   </div>
+
+  </div>
+
+  <p style="font-size:13px">
+  Aquí podrás colocar tus fotografías favoritas.
+  </p>
+
+ </div>
+
+</section>
+
+
+<!-- INTRODUCCION CARTA -->
+
+<section>
+
+ <div class="card">
+
+  <div style="font-size:55px">💌</div>
+
+  <h2>Tengo algo que decirte...</h2>
+
+  <p>
+  Hay palabras que a veces cuesta decir en persona,
+  por eso hoy quiero dejártelas escritas.
+  </p>
+
+  <button onclick="showLetter()">
+  Abrir mi carta ❤️
+  </button>
+
+ </div>
+
+</section>
+
+
+<!-- CARTA -->
+
+<section id="message">
+
+ <div class="card">
+
+  <div style="font-size:50px">🌹</div>
+
+  <h2>Para ti, Mari ❤️</h2>
+
+  <p>¡Feliz cumpleaños, Mari!</p>
+
+  <p>
+  Hoy es un día muy especial porque Dios te regala
+  un año más de vida, y quiero desearte de todo corazón
+  un cumpleaños lleno de alegría, amor y muchas bendiciones.
+  </p>
+
+  <p>
+  Le pido a Dios que cuide siempre de ti, que ilumine
+  tu camino, que te dé fuerzas en los momentos difíciles
+  y que nunca permita que pierdas esa hermosa sonrisa
+  que te caracteriza.
+  </p>
+
+  <p>
+  Quizás no te lo diga muy seguido, pero quiero que sepas
+  que me gusta mucho tu forma de ser, tu sonrisa y esa
+  manera tan bonita que tienes de hacer que un momento
+  sencillo se vuelva especial.
+  </p>
+
+  <p>
+  A veces Dios pone personas bonitas en nuestro camino
+  sin que lo esperemos, y yo agradezco haber tenido
+  la oportunidad de conocerte.
+  </p>
+
+  <p>
+  No sé qué tenga preparado Dios para el futuro,
+  pero sí sé que me gustaría seguir conociéndote,
+  compartir más momentos contigo y descubrir poco a poco
+  esa hermosa persona que eres.
+  </p>
+
+  <p>
+  Nunca olvides lo valiosa y especial que eres.
+  Mereces que te quieran bonito, que te respeten
+  y que la vida te regale muchas razones para sonreír.
+  </p>
+
+  <p>
+  Que Dios te bendiga hoy, mañana y siempre, Mari.
+  Que nunca te falte su amor, su protección y su luz
+  en cada paso que des.
+  </p>
+
+  <h2>Me alegra que existas. ❤️</h2>
+
+  <p><i>Alguien que te quiere mucho ❤️</i></p>
+
+ </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section>
+
+ <div class="card">
+
+  <div style="font-size:60px">🎁</div>
+
+  <h2>Un último deseo...</h2>
+
+  <p>
+  Que este nuevo año de vida esté lleno de sueños,
+  sonrisas, momentos inolvidables y muchas bendiciones.
+  </p>
+
+  <h2>¡Feliz cumpleaños, Mari! 🌷</h2>
+
+ </div>
+
+</section>
+
+<footer>
+ Hecho con mucho cariño para Mari ❤️
+</footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function unlock(){
+
+ const code=document.getElementById('password')
+ .value.trim().toLowerCase();
+
+ if(code==='puff'){
+
+  document.getElementById('lock').style.display='none';
+
+  document.getElementById('main').style.display='block';
+
+  window.scrollTo(0,0);
+
+  hearts();
+
+ }else{
+
+  document.getElementById('wrong').textContent=
+  'Ese no es el código. ¡Inténtalo otra vez! 💗';
+
+ }
+
+}
+
+
+function toggleMusic(){
+
+ const music=document.getElementById('music');
+ const btn=document.getElementById('musicBtn');
+ const error=document.getElementById('musicError');
+
+ music.volume=0.7;
+ error.textContent='';
+
+ if(music.paused){
+
+  music.play().then(()=>{
+
+   btn.textContent='⏸️ Pausar música';
+
+  }).catch((e)=>{
+
+   console.error('Error de música:',e);
+
+   btn.textContent='🎵 Intentar reproducir';
+
+   error.textContent=
+   'No se pudo reproducir. Comprueba que musica.mp3 esté en la misma carpeta.';
+
+  });
+
+ }else{
+
+  music.pause();
+
+  btn.textContent='🎵 Reproducir música';
+
+ }
+
+}
+
+
+function showLetter(){
+
+ document.getElementById('message').style.display='block';
+
+ document.getElementById('message')
+ .scrollIntoView({behavior:'smooth'});
+
+}
+
+
+function goTo(id){
+
+ document.getElementById(id)
+ .scrollIntoView({behavior:'smooth'});
+
+}
+
+
+function hearts(){
+
+ setInterval(()=>{
+
+  const h=document.createElement('div');
+
+  h.className='heart';
+
+  h.textContent=['❤️','💕','🌸','💗']
+  [Math.floor(Math.random()*4)];
+
+  h.style.left=Math.random()*100+'vw';
+
+  h.style.fontSize=(15+Math.random()*20)+'px';
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),7000);
+
+ },600);
+
+}
+
+
+document.getElementById('password')
+.addEventListener('keydown',e=>{
+
+ if(e.key==='Enter')unlock();
+
+});
+
+</script>
+
+</body>
+</html>
