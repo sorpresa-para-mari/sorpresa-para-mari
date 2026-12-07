@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -43,9 +42,16 @@ button{
  border-radius:30px;
  padding:14px 28px;
  font-size:16px;
+ font-family:Georgia,serif;
  cursor:pointer;
  margin:10px;
  box-shadow:0 5px 15px #d9679444;
+ transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover{
+ transform:scale(1.04);
+ box-shadow:0 7px 20px #d9679466;
 }
 
 input{
@@ -91,6 +97,100 @@ input{
  width:100%;
  height:220px;
  object-fit:cover;
+}
+
+/* ESTILOS DE LA VENTANA EMERGENTE (MODAL) DEL REGALO */
+.modal-overlay{
+ display:none;
+ position:fixed;
+ z-index:9999;
+ left:0;
+ top:0;
+ width:100%;
+ height:100%;
+ background:rgba(120, 71, 91, 0.55);
+ backdrop-filter:blur(4px);
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ animation:fadeIn 0.35s ease;
+}
+
+.modal-box{
+ background:linear-gradient(135deg,#fff5f8,#ffffff);
+ border-radius:25px;
+ padding:30px 25px;
+ width:100%;
+ max-width:580px;
+ max-height:88vh;
+ overflow-y:auto;
+ position:relative;
+ box-shadow:0 15px 35px rgba(120, 71, 91, 0.3);
+ animation:zoomIn 0.35s ease;
+}
+
+.close-modal{
+ position:absolute;
+ top:15px;
+ right:22px;
+ font-size:30px;
+ color:#d65e8c;
+ cursor:pointer;
+ line-height:1;
+}
+
+/* Paso 1: Imagen previa */
+.preview-box{
+ background:#fff0f5;
+ border:2px dashed #df8eac;
+ border-radius:18px;
+ overflow:hidden;
+ max-width:340px;
+ margin:15px auto 20px auto;
+}
+
+.preview-box img{
+ width:100%;
+ max-height:280px;
+ object-fit:cover;
+ display:block;
+}
+
+/* Paso 2: Cuadrícula de 6 fotos */
+.gift-grid{
+ display:grid;
+ grid-template-columns:repeat(2, 1fr);
+ gap:14px;
+ margin-top:20px;
+}
+
+.gift-item{
+ background:#fff0f5;
+ border:2px dashed #df8eac;
+ border-radius:18px;
+ overflow:hidden;
+}
+
+.gift-item img{
+ width:100%;
+ height:160px;
+ object-fit:cover;
+ display:block;
+ transition:transform 0.3s ease;
+}
+
+.gift-item img:hover{
+ transform:scale(1.04);
+}
+
+@keyframes fadeIn{
+ from{opacity:0;}
+ to{opacity:1;}
+}
+
+@keyframes zoomIn{
+ from{transform:scale(0.85); opacity:0;}
+ to{transform:scale(1); opacity:1;}
 }
 
 .heart{
@@ -230,10 +330,6 @@ footer{
 
   </div>
 
-  <p style="font-size:13px">
-  Aquí podrás colocar tus fotografías favoritas.
-  </p>
-
  </div>
 
 </section>
@@ -329,13 +425,106 @@ footer{
 </section>
 
 
+<!-- NUEVO APARTADO: SU REGALO -->
+
+<section id="gift">
+
+ <div class="card">
+
+  <div style="font-size:55px">🎀</div>
+
+  <h2>Un detalle especial para ti...</h2>
+
+  <p>
+  Además de estas palabras, preparé un pequeño regalo
+  pensando en ti. Haz clic para verlo.
+  </p>
+
+  <button onclick="openGift()">
+  Abrir mi regalo 🎁
+  </button>
+
+ </div>
+
+</section>
+
+
+<!-- VENTANA EMERGENTE (MODAL) DEL REGALO EN 2 PASOS -->
+
+<div id="giftModal" class="modal-overlay" onclick="closeGiftOutside(event)">
+
+ <div class="modal-box">
+
+  <span class="close-modal" onclick="closeGift()">&times;</span>
+
+  <!-- PASO 1: IMAGEN PREVIA -->
+  <div id="giftStep1">
+
+   <div style="font-size:45px">💭💗</div>
+
+   <h2>¿Recuerdas esto?</h2>
+
+   <div class="preview-box">
+    <img src="recuerdo_previo.jpg" alt="¿Recuerdas esto?">
+   </div>
+
+   <button onclick="showAllGifts()">
+   Continuar y ver mi regalo ✨
+   </button>
+
+  </div>
+
+  <!-- PASO 2: LAS 6 FOTOS DEL REGALO -->
+  <div id="giftStep2" style="display:none; animation:fadeIn 0.4s ease;">
+
+   <div style="font-size:45px">🎁💗</div>
+
+   <h2>¡Tu regalo, Mari!</h2>
+
+   <p>Espero de corazón que te guste mucho. ✨</p>
+
+   <div class="gift-grid">
+
+    <div class="gift-item">
+     <img src="regalo1.jpg" alt="Regalo 1">
+    </div>
+
+    <div class="gift-item">
+     <img src="regalo2.jpg" alt="Regalo 2">
+    </div>
+
+    <div class="gift-item">
+     <img src="regalo3.jpg" alt="Regalo 3">
+    </div>
+
+    <div class="gift-item">
+     <img src="regalo4.jpg" alt="Regalo 4">
+    </div>
+
+    <div class="gift-item">
+     <img src="regalo5.jpg" alt="Regalo 5">
+    </div>
+
+    <div class="gift-item">
+     <img src="regalo6.jpg" alt="Regalo 6">
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</div>
+
+
 <!-- FINAL -->
 
 <section>
 
  <div class="card">
 
-  <div style="font-size:60px">🎁</div>
+  <div style="font-size:60px">🌷</div>
 
   <h2>Un último deseo...</h2>
 
@@ -407,72 +596,3 @@ function toggleMusic(){
 
    btn.textContent='🎵 Intentar reproducir';
 
-   error.textContent=
-   'No se pudo reproducir. Comprueba que musica.mp3 esté en la misma carpeta.';
-
-  });
-
- }else{
-
-  music.pause();
-
-  btn.textContent='🎵 Reproducir música';
-
- }
-
-}
-
-
-function showLetter(){
-
- document.getElementById('message').style.display='block';
-
- document.getElementById('message')
- .scrollIntoView({behavior:'smooth'});
-
-}
-
-
-function goTo(id){
-
- document.getElementById(id)
- .scrollIntoView({behavior:'smooth'});
-
-}
-
-
-function hearts(){
-
- setInterval(()=>{
-
-  const h=document.createElement('div');
-
-  h.className='heart';
-
-  h.textContent=['❤️','💕','🌸','💗']
-  [Math.floor(Math.random()*4)];
-
-  h.style.left=Math.random()*100+'vw';
-
-  h.style.fontSize=(15+Math.random()*20)+'px';
-
-  document.body.appendChild(h);
-
-  setTimeout(()=>h.remove(),7000);
-
- },600);
-
-}
-
-
-document.getElementById('password')
-.addEventListener('keydown',e=>{
-
- if(e.key==='Enter')unlock();
-
-});
-
-</script>
-
-</body>
-</html>
