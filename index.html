@@ -23,7 +23,7 @@ input{padding:14px;border:2px solid #e7a2bc;border-radius:25px;text-align:center
 .modal-overlay{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(120,71,91,.55);backdrop-filter:blur(4px);justify-content:center;align-items:center;padding:20px;animation:fadeIn .35s ease}
 .modal-box{background:linear-gradient(135deg,#fff5f8,#fff);border-radius:25px;padding:30px 25px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 15px 35px rgba(120,71,91,.3);animation:zoomIn .35s ease}
 .close-modal{position:absolute;top:15px;right:22px;font-size:30px;color:#d65e8c;cursor:pointer;line-height:1}
-.single-box{background:#fff0f5;border:2px dashed #df8eac;border-radius:18px;overflow:hidden;max-width:360px;margin:15px auto 15px;box-shadow:0 6px 18px rgba(217,103,148,.15)}
+.single-box{background:#fff0f5;border:2px dashed #df8eac;border-radius:18px;overflow:hidden;max-width:360px;margin:15px auto}
 .single-box img{width:100%;max-height:330px;object-fit:contain;display:block;margin:auto;animation:fadeIn .4s ease}
 .counter{font-size:14px;color:#bd7290;font-weight:bold;margin-bottom:5px}
 @keyframes fadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
@@ -62,8 +62,7 @@ footer{padding:35px;color:#bd7290}
 <section>
 <div style="font-size:65px">🌷✨</div>
 <h1>¡Feliz cumpleaños, Mari!</h1>
-<p>Hoy quiero regalarte algo diferente...</p>
-<p>Una pequeña sorpresa hecha pensando en ti. ❤️</p>
+<p>Hoy quiero regalarte algo diferente... Una pequeña sorpresa hecha pensando en ti. ❤️</p>
 <button onclick="goTo('photos')">Descubrir mi sorpresa 💗</button>
 </section>
 <section id="photos">
@@ -71,9 +70,9 @@ footer{padding:35px;color:#bd7290}
 <h2>Unos recuerdos especiales 📸</h2>
 <p>Porque los momentos bonitos merecen ser recordados.</p>
 <div class="gallery">
-<div class="photo"><img src="foto1.jpg" alt="Nuestra primera foto"></div>
-<div class="photo"><img src="foto2.jpg" alt="Un recuerdo especial"></div>
-<div class="photo"><img src="foto3.jpg" alt="Un momento bonito"></div>
+<div class="photo"><img src="foto1.jpg" alt="Foto 1"></div>
+<div class="photo"><img src="foto2.jpg" alt="Foto 2"></div>
+<div class="photo"><img src="foto3.jpg" alt="Foto 3"></div>
 </div>
 </div>
 </section>
@@ -150,8 +149,6 @@ function showLetter(){document.getElementById('message').style.display='block';d
 function openGift(){document.getElementById('giftStep1').style.display='block';document.getElementById('giftStep2').style.display='none';document.getElementById('giftModal').style.display='flex';burstTulips(18)}
 function startGiftSlides(){giftIdx=0;updateGiftSlide();document.getElementById('giftStep1').style.display='none';document.getElementById('giftStep2').style.display='block';burstTulips(18)}
 function changeGift(dir){giftIdx+=dir;if(giftIdx<0)giftIdx=0;if(giftIdx>=giftPhotos.length){closeGift();return}updateGiftSlide();burstTulips(10)}
-
-Usa el código con precaución.
 function updateGiftSlide(){const img=document.getElementById('currentGiftImg');img.style.animation='none';img.offsetHeight;img.style.animation='fadeIn .4s ease';img.src=giftPhotos[giftIdx];document.getElementById('giftCounter').textContent='Foto '+(giftIdx+1)+' de '+giftPhotos.length;document.getElementById('prevGiftBtn').style.display=giftIdx>0?'inline-block':'none';document.getElementById('nextGiftBtn').textContent=giftIdx===giftPhotos.length-1?'Terminar y cerrar 🌷':'Siguiente foto 🌷 ➡️'}
 function closeGift(){document.getElementById('giftModal').style.display='none'}
 function closeGiftOutside(e){if(e.target===document.getElementById('giftModal'))document.getElementById('giftModal').style.display='none'}
@@ -159,15 +156,3 @@ function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'}
 function hearts(){setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','🌸','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)},600)}
 function burstTulips(n){for(let i=0;i<n;i++)setTimeout(()=>{const t=document.createElement('div');t.className='tulip';t.textContent=['🌷','🌷','🌷','✨'][Math.floor(Math.random()*4)];t.style.left=Math.random()*100+'vw';t.style.fontSize=(24+Math.random()24)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),6500)},i90)}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-
-### Cómo funciona ahora el recorrido de su regalo:
-1. Al tocar **"Abrir mi regalo 🌷"**, sale la imagen previa con *"¿Recuerdas esto?"* y una lluvia de **18 tulipanes**.
-2. Al darle a **"Continuar y ver mi regalo 🌷"**, aparece la **Foto 1 de 6** en grande (y sin recortarse gracias a `object-fit: contain`), junto con su botón **"Siguiente foto 🌷 ➡️"**.
-3. Cada vez que avance de foto, saldrán **10 tulipanes flotando** y tendrá también un botón **"⬅️ Anterior"** por si quiere volver a ver alguna.
-4. En la **Foto 6 de 6**, el botón cambia automáticamente a **"Terminar y cerrar 🌷"**.
-
-*(Recuerda copiar también las últimas líneas que aparecen fuera del cuadro negro para que tu código quede completo hasta `</html>`)*.
-
-<FollowUp>
-Guárdalo en GitHub y dime cómo quedó la presentación 1 por 1, o si quieres personalizar el texto de cada foto.
-</FollowUp>
