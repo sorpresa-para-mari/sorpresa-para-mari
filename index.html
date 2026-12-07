@@ -154,5 +154,8 @@ function closeGift(){document.getElementById('giftModal').style.display='none'}
 function closeGiftOutside(e){if(e.target===document.getElementById('giftModal'))document.getElementById('giftModal').style.display='none'}
 function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 function hearts(){setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','🌸','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)},600)}
-function burstTulips(n){for(let i=0;i<n;i++)setTimeout(()=>{const t=document.createElement('div');t.className='tulip';t.textContent=['🌷','🌷','🌷','✨'][Math.floor(Math.random()*4)];t.style.left=Math.random()*100+'vw';t.style.fontSize=(24+Math.random()24)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),6500)},i90)}
+function burstTulips(n){for(let i=0;i<n;i++)setTimeout(()=>{const t=document.createElement('div');t.className='tulip';t.textContent=['🌷','🌷','🌷','✨'][Math.floor(Math.random()*4)];t.style.left=Math.random()*100+'vw';t.style.fontSize=(24+Math.random()*24)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),6500)},i*90)}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
