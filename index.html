@@ -4,595 +4,157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz cumpleaños, Mari ❤️</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Georgia,serif;
- background:linear-gradient(135deg,#ffe1eb,#fff0f5,#fce4ec);
- color:#78475b;
- text-align:center;
- overflow-x:hidden;
-}
-
-section{
- padding:55px 20px;
- max-width:850px;
- margin:auto;
-}
-
-h1{
- font-size:clamp(35px,8vw,58px);
- color:#d65e8c;
-}
-
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(135deg,#ffe1eb,#fff0f5,#fce4ec);color:#78475b;text-align:center;overflow-x:hidden}
+section{padding:55px 20px;max-width:850px;margin:auto}
+h1{font-size:clamp(35px,8vw,58px);color:#d65e8c}
 h2{color:#cf6b91}
-
-p{
- line-height:1.9;
- font-size:17px;
-}
-
-button{
- background:#d96794;
- color:white;
- border:0;
- border-radius:30px;
- padding:14px 28px;
- font-size:16px;
- font-family:Georgia,serif;
- cursor:pointer;
- margin:10px;
- box-shadow:0 5px 15px #d9679444;
- transition:transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-button:hover{
- transform:scale(1.04);
- box-shadow:0 7px 20px #d9679466;
-}
-
-input{
- padding:14px;
- border:2px solid #e7a2bc;
- border-radius:25px;
- text-align:center;
- font-size:18px;
- width:220px;
-}
-
-.card{
- background:#ffffffc9;
- border-radius:25px;
- padding:30px;
- margin:22px auto;
- box-shadow:0 8px 25px #b66c8522;
-}
-
-#main{display:none}
-#message{display:none}
+p{line-height:1.9;font-size:17px}
+button{background:#d96794;color:#fff;border:0;border-radius:30px;padding:14px 28px;font-size:16px;font-family:Georgia,serif;cursor:pointer;margin:10px;box-shadow:0 5px 15px #d9679444;transition:transform .2s,box-shadow .2s}
+button:hover{transform:scale(1.04);box-shadow:0 7px 20px #d9679466}
+input{padding:14px;border:2px solid #e7a2bc;border-radius:25px;text-align:center;font-size:18px;width:220px}
+.card{background:#ffffffc9;border-radius:25px;padding:30px;margin:22px auto;box-shadow:0 8px 25px #b66c8522}
+#main,#message{display:none}
 #wrong{color:#d14e75}
-
-.gallery{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:15px;
- margin-top:25px;
-}
-
-.photo{
- background:#fff0f5;
- border:2px dashed #df8eac;
- border-radius:18px;
- overflow:hidden;
- min-height:190px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.photo img{
- width:100%;
- height:220px;
- object-fit:cover;
-}
-
-/* ESTILOS DE LA VENTANA EMERGENTE (MODAL) DEL REGALO */
-.modal-overlay{
- display:none;
- position:fixed;
- z-index:9999;
- left:0;
- top:0;
- width:100%;
- height:100%;
- background:rgba(120, 71, 91, 0.55);
- backdrop-filter:blur(4px);
- justify-content:center;
- align-items:center;
- padding:20px;
- animation:fadeIn 0.35s ease;
-}
-
-.modal-box{
- background:linear-gradient(135deg,#fff5f8,#ffffff);
- border-radius:25px;
- padding:30px 25px;
- width:100%;
- max-width:580px;
- max-height:88vh;
- overflow-y:auto;
- position:relative;
- box-shadow:0 15px 35px rgba(120, 71, 91, 0.3);
- animation:zoomIn 0.35s ease;
-}
-
-.close-modal{
- position:absolute;
- top:15px;
- right:22px;
- font-size:30px;
- color:#d65e8c;
- cursor:pointer;
- line-height:1;
-}
-
-/* Paso 1: Imagen previa */
-.preview-box{
- background:#fff0f5;
- border:2px dashed #df8eac;
- border-radius:18px;
- overflow:hidden;
- max-width:340px;
- margin:15px auto 20px auto;
-}
-
-.preview-box img{
- width:100%;
- max-height:280px;
- object-fit:cover;
- display:block;
-}
-
-/* Paso 2: Cuadrícula de 6 fotos */
-.gift-grid{
- display:grid;
- grid-template-columns:repeat(2, 1fr);
- gap:14px;
- margin-top:20px;
-}
-
-.gift-item{
- background:#fff0f5;
- border:2px dashed #df8eac;
- border-radius:18px;
- overflow:hidden;
-}
-
-.gift-item img{
- width:100%;
- height:160px;
- object-fit:cover;
- display:block;
- transition:transform 0.3s ease;
-}
-
-.gift-item img:hover{
- transform:scale(1.04);
-}
-
-@keyframes fadeIn{
- from{opacity:0;}
- to{opacity:1;}
-}
-
-@keyframes zoomIn{
- from{transform:scale(0.85); opacity:0;}
- to{transform:scale(1); opacity:1;}
-}
-
-.heart{
- position:fixed;
- bottom:-30px;
- animation:float 7s linear infinite;
- pointer-events:none;
- z-index:0;
-}
-
-@keyframes float{
- to{
-  transform:translateY(-110vh) rotate(360deg);
-  opacity:0;
- }
-}
-
-footer{
- padding:35px;
- color:#bd7290;
-}
-
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
+.photo{background:#fff0f5;border:2px dashed #df8eac;border-radius:18px;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:220px;object-fit:cover}
+.modal-overlay{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(120,71,91,.55);backdrop-filter:blur(4px);justify-content:center;align-items:center;padding:20px;animation:fadeIn .35s ease}
+.modal-box{background:linear-gradient(135deg,#fff5f8,#fff);border-radius:25px;padding:30px 25px;width:100%;max-width:580px;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 15px 35px rgba(120,71,91,.3);animation:zoomIn .35s ease}
+.close-modal{position:absolute;top:15px;right:22px;font-size:30px;color:#d65e8c;cursor:pointer;line-height:1}
+.preview-box{background:#fff0f5;border:2px dashed #df8eac;border-radius:18px;overflow:hidden;max-width:340px;margin:15px auto 20px}
+.preview-box img{width:100%;max-height:280px;object-fit:cover;display:block}
+.gift-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.gift-item{background:#fff0f5;border:2px dashed #df8eac;border-radius:18px;overflow:hidden}
+.gift-item img{width:100%;height:160px;object-fit:cover;display:block;transition:transform .3s}
+.gift-item img:hover{transform:scale(1.04)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.heart{position:fixed;bottom:-30px;animation:float 7s linear infinite;pointer-events:none;z-index:0}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+footer{padding:35px;color:#bd7290}
 </style>
 </head>
-
 <body>
-
-<!-- CODIGO SECRETO -->
-
 <div id="lock">
 <section>
-
- <div style="font-size:65px">🎂💗</div>
-
- <h1>Feliz cumpleaños, Mari</h1>
-
- <div class="card">
-
-  <h2>Una sorpresa para ti...</h2>
-
-  <p>
-  Hay algo especial que preparé con mucho cariño.
-  Pero primero necesito que descubras nuestro código secreto. 💌
-  </p>
-
-  <input id="password" type="password"
-  placeholder="Código secreto">
-
-  <br>
-
-  <button onclick="unlock()">
-  Abrir mi sorpresa ❤️
-  </button>
-
-  <p id="wrong"></p>
-
- </div>
+<div style="font-size:65px">🎂💗</div>
+<h1>Feliz cumpleaños, Mari</h1>
+<div class="card">
+<h2>Una sorpresa para ti...</h2>
+<p>Hay algo especial que preparé con mucho cariño. Pero primero necesito que descubras nuestro código secreto. 💌</p>
+<input id="password" type="password" placeholder="Código secreto"><br>
+<button onclick="unlock()">Abrir mi sorpresa ❤️</button>
+<p id="wrong"></p>
+</div>
 </section>
 </div>
-
-
-<!-- PAGINA PRINCIPAL -->
-
 <div id="main">
-
-<!-- REPRODUCTOR DE MUSICA -->
-
 <section>
-
- <div class="card">
-
-  <h2>🎹 Una melodía para ti</h2>
-
-  <p>
-  Quiero que disfrutes esta pequeña sorpresa
-  con una música especial. ❤️
-  </p>
-
-  <audio id="music" loop preload="auto">
-   <source src="musica.mp3" type="audio/mpeg">
-   Tu navegador no puede reproducir este audio.
-  </audio>
-
-  <button onclick="toggleMusic()" id="musicBtn">
-  🎵 Reproducir música
-  </button>
-
-  <p id="musicError" style="font-size:13px"></p>
-
- </div>
-
+<div class="card">
+<h2>🎹 Una melodía para ti</h2>
+<p>Quiero que disfrutes esta pequeña sorpresa con una música especial. ❤️</p>
+<audio id="music" loop preload="auto"><source src="musica.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio.</audio>
+<button onclick="toggleMusic()" id="musicBtn">🎵 Reproducir música</button>
+<p id="musicError" style="font-size:13px"></p>
+</div>
 </section>
-
-
-<!-- BIENVENIDA -->
-
 <section>
-
- <div style="font-size:65px">🌷✨</div>
-
- <h1>¡Feliz cumpleaños, Mari!</h1>
-
- <p>Hoy quiero regalarte algo diferente...</p>
-
- <p>Una pequeña sorpresa hecha pensando en ti. ❤️</p>
-
- <button onclick="goTo('photos')">
- Descubrir mi sorpresa 💗
- </button>
-
+<div style="font-size:65px">🌷✨</div>
+<h1>¡Feliz cumpleaños, Mari!</h1>
+<p>Hoy quiero regalarte algo diferente...</p>
+<p>Una pequeña sorpresa hecha pensando en ti. ❤️</p>
+<button onclick="goTo('photos')">Descubrir mi sorpresa 💗</button>
 </section>
-
-
-<!-- FOTOGRAFIAS -->
-
 <section id="photos">
-
- <div class="card">
-
-  <h2>Unos recuerdos especiales 📸</h2>
-
-  <p>Porque los momentos bonitos merecen ser recordados.</p>
-
-  <div class="gallery">
-
-   <div class="photo">
-    <img src="foto1.jpg" alt="Nuestra primera foto">
-   </div>
-
-   <div class="photo">
-    <img src="foto2.jpg" alt="Un recuerdo especial">
-   </div>
-
-   <div class="photo">
-    <img src="foto3.jpg" alt="Un momento bonito">
-   </div>
-
-  </div>
-
- </div>
-
+<div class="card">
+<h2>Unos recuerdos especiales 📸</h2>
+<p>Porque los momentos bonitos merecen ser recordados.</p>
+<div class="gallery">
+<div class="photo"><img src="foto1.jpg" alt="Nuestra primera foto"></div>
+<div class="photo"><img src="foto2.jpg" alt="Un recuerdo especial"></div>
+<div class="photo"><img src="foto3.jpg" alt="Un momento bonito"></div>
+</div>
+</div>
 </section>
-
-
-<!-- INTRODUCCION CARTA -->
-
 <section>
-
- <div class="card">
-
-  <div style="font-size:55px">💌</div>
-
-  <h2>Tengo algo que decirte...</h2>
-
-  <p>
-  Hay palabras que a veces cuesta decir en persona,
-  por eso hoy quiero dejártelas escritas.
-  </p>
-
-  <button onclick="showLetter()">
-  Abrir mi carta ❤️
-  </button>
-
- </div>
-
+<div class="card">
+<div style="font-size:55px">💌</div>
+<h2>Tengo algo que decirte...</h2>
+<p>Hay palabras que a veces cuesta decir en persona, por eso hoy quiero dejártelas escritas.</p>
+<button onclick="showLetter()">Abrir mi carta ❤️</button>
+</div>
 </section>
-
-
-<!-- CARTA -->
-
 <section id="message">
-
- <div class="card">
-
-  <div style="font-size:50px">🌹</div>
-
-  <h2>Para ti, Mari ❤️</h2>
-
-  <p>¡Feliz cumpleaños, Mari!</p>
-
-  <p>
-  Hoy es un día muy especial porque Dios te regala
-  un año más de vida, y quiero desearte de todo corazón
-  un cumpleaños lleno de alegría, amor y muchas bendiciones.
-  </p>
-
-  <p>
-  Le pido a Dios que cuide siempre de ti, que ilumine
-  tu camino, que te dé fuerzas en los momentos difíciles
-  y que nunca permita que pierdas esa hermosa sonrisa
-  que te caracteriza.
-  </p>
-
-  <p>
-  Quizás no te lo diga muy seguido, pero quiero que sepas
-  que me gusta mucho tu forma de ser, tu sonrisa y esa
-  manera tan bonita que tienes de hacer que un momento
-  sencillo se vuelva especial.
-  </p>
-
-  <p>
-  A veces Dios pone personas bonitas en nuestro camino
-  sin que lo esperemos, y yo agradezco haber tenido
-  la oportunidad de conocerte.
-  </p>
-
-  <p>
-  No sé qué tenga preparado Dios para el futuro,
-  pero sí sé que me gustaría seguir conociéndote,
-  compartir más momentos contigo y descubrir poco a poco
-  esa hermosa persona que eres.
-  </p>
-
-  <p>
-  Nunca olvides lo valiosa y especial que eres.
-  Mereces que te quieran bonito, que te respeten
-  y que la vida te regale muchas razones para sonreír.
-  </p>
-
-  <p>
-  Que Dios te bendiga hoy, mañana y siempre, Mari.
-  Que nunca te falte su amor, su protección y su luz
-  en cada paso que des.
-  </p>
-
-  <h2>Me alegra que existas. ❤️</h2>
-
-  <p><i>Alguien que te quiere mucho ❤️</i></p>
-
- </div>
-
+<div class="card">
+<div style="font-size:50px">🌹</div>
+<h2>Para ti, Mari ❤️</h2>
+<p>¡Feliz cumpleaños, Mari!</p>
+<p>Hoy es un día muy especial porque Dios te regala un año más de vida, y quiero desearte de todo corazón un cumpleaños lleno de alegría, amor y muchas bendiciones.</p>
+<p>Le pido a Dios que cuide siempre de ti, que ilumine tu camino, que te dé fuerzas en los momentos difíciles y que nunca permita que pierdas esa hermosa sonrisa que te caracteriza.</p>
+<p>Quizás no te lo diga muy seguido, pero quiero que sepas que me gusta mucho tu forma de ser, tu sonrisa y esa manera tan bonita que tienes de hacer que un momento sencillo se vuelva especial.</p>
+<p>A veces Dios pone personas bonitas en nuestro camino sin que lo esperemos, y yo agradezco haber tenido la oportunidad de conocerte.</p>
+<p>No sé qué tenga preparado Dios para el futuro, pero sí sé que me gustaría seguir conociéndote, compartir más momentos contigo y descubrir poco a poco esa hermosa persona que eres.</p>
+<p>Nunca olvides lo valiosa y especial que eres. Mereces que te quieran bonito, que te respeten y que la vida te regale muchas razones para sonreír.</p>
+<p>Que Dios te bendiga hoy, mañana y siempre, Mari. Que nunca te falte su amor, su protección y su luz en cada paso que des.</p>
+<h2>Me alegra que existas. ❤️</h2>
+<p><i>Alguien que te quiere mucho ❤️</i></p>
+</div>
 </section>
-
-
-<!-- NUEVO APARTADO: SU REGALO -->
-
 <section id="gift">
-
- <div class="card">
-
-  <div style="font-size:55px">🎀</div>
-
-  <h2>Un detalle especial para ti...</h2>
-
-  <p>
-  Además de estas palabras, preparé un pequeño regalo
-  pensando en ti. Haz clic para verlo.
-  </p>
-
-  <button onclick="openGift()">
-  Abrir mi regalo 🎁
-  </button>
-
- </div>
-
+<div class="card">
+<div style="font-size:55px">🎀</div>
+<h2>Un detalle especial para ti...</h2>
+<p>Además de estas palabras, preparé un pequeño regalo pensando en ti. Haz clic para verlo.</p>
+<button onclick="openGift()">Abrir mi regalo 🎁</button>
+</div>
 </section>
-
-
-<!-- VENTANA EMERGENTE (MODAL) DEL REGALO EN 2 PASOS -->
-
 <div id="giftModal" class="modal-overlay" onclick="closeGiftOutside(event)">
-
- <div class="modal-box">
-
-  <span class="close-modal" onclick="closeGift()">&times;</span>
-
-  <!-- PASO 1: IMAGEN PREVIA -->
-  <div id="giftStep1">
-
-   <div style="font-size:45px">💭💗</div>
-
-   <h2>¿Recuerdas esto?</h2>
-
-   <div class="preview-box">
-    <img src="recuerdo_previo.jpg" alt="¿Recuerdas esto?">
-   </div>
-
-   <button onclick="showAllGifts()">
-   Continuar y ver mi regalo ✨
-   </button>
-
-  </div>
-
-  <!-- PASO 2: LAS 6 FOTOS DEL REGALO -->
-  <div id="giftStep2" style="display:none; animation:fadeIn 0.4s ease;">
-
-   <div style="font-size:45px">🎁💗</div>
-
-   <h2>¡Tu regalo, Mari!</h2>
-
-   <p>Espero de corazón que te guste mucho. ✨</p>
-
-   <div class="gift-grid">
-
-    <div class="gift-item">
-     <img src="regalo1.jpg" alt="Regalo 1">
-    </div>
-
-    <div class="gift-item">
-     <img src="regalo2.jpg" alt="Regalo 2">
-    </div>
-
-    <div class="gift-item">
-     <img src="regalo3.jpg" alt="Regalo 3">
-    </div>
-
-    <div class="gift-item">
-     <img src="regalo4.jpg" alt="Regalo 4">
-    </div>
-
-    <div class="gift-item">
-     <img src="regalo5.jpg" alt="Regalo 5">
-    </div>
-
-    <div class="gift-item">
-     <img src="regalo6.jpg" alt="Regalo 6">
-    </div>
-
-   </div>
-
-  </div>
-
- </div>
-
+<div class="modal-box">
+<span class="close-modal" onclick="closeGift()">&times;</span>
+<div id="giftStep1">
+<div style="font-size:45px">💭💗</div>
+<h2>¿Recuerdas esto?</h2>
+<div class="preview-box"><img src="recuerdo_previo.jpg" alt="¿Recuerdas esto?"></div>
+<button onclick="showAllGifts()">Continuar y ver mi regalo ✨</button>
 </div>
-
-
-<!-- FINAL -->
-
+<div id="giftStep2" style="display:none;animation:fadeIn .4s ease">
+<div style="font-size:45px">🎁💗</div>
+<h2>¡Tu regalo, Mari!</h2>
+<p>Espero de corazón que te guste mucho. ✨</p>
+<div class="gift-grid">
+<div class="gift-item"><img src="regalo1.jpg" alt="Regalo 1"></div>
+<div class="gift-item"><img src="regalo2.jpg" alt="Regalo 2"></div>
+<div class="gift-item"><img src="regalo3.jpg" alt="Regalo 3"></div>
+<div class="gift-item"><img src="regalo4.jpg" alt="Regalo 4"></div>
+<div class="gift-item"><img src="regalo5.jpg" alt="Regalo 5"></div>
+<div class="gift-item"><img src="regalo6.jpg" alt="Regalo 6"></div>
+</div>
+</div>
+</div>
+</div>
 <section>
-
- <div class="card">
-
-  <div style="font-size:60px">🌷</div>
-
-  <h2>Un último deseo...</h2>
-
-  <p>
-  Que este nuevo año de vida esté lleno de sueños,
-  sonrisas, momentos inolvidables y muchas bendiciones.
-  </p>
-
-  <h2>¡Feliz cumpleaños, Mari! 🌷</h2>
-
- </div>
-
-</section>
-
-<footer>
- Hecho con mucho cariño para Mari ❤️
-</footer>
-
+<div class="card">
+<div style="font-size:60px">🌷</div>
+<h2>Un último deseo...</h2>
+<p>Que este nuevo año de vida esté lleno de sueños, sonrisas, momentos inolvidables y muchas bendiciones.</p>
+<h2>¡Feliz cumpleaños, Mari! 🌷</h2>
 </div>
-
-
-<!-- JAVASCRIPT -->
-
+</section>
+<footer>Hecho con mucho cariño para Mari ❤️</footer>
+</div>
 <script>
-
-function unlock(){
-
- const code=document.getElementById('password')
- .value.trim().toLowerCase();
-
- if(code==='puff'){
-
-  document.getElementById('lock').style.display='none';
-
-  document.getElementById('main').style.display='block';
-
-  window.scrollTo(0,0);
-
-  hearts();
-
- }else{
-
-  document.getElementById('wrong').textContent=
-  'Ese no es el código. ¡Inténtalo otra vez! 💗';
-
- }
-
-}
-
-
-function toggleMusic(){
-
- const music=document.getElementById('music');
- const btn=document.getElementById('musicBtn');
- const error=document.getElementById('musicError');
-
- music.volume=0.7;
- error.textContent='';
-
- if(music.paused){
-
-  music.play().then(()=>{
-
-   btn.textContent='⏸️ Pausar música';
-
-  }).catch((e)=>{
-
-   console.error('Error de música:',e);
-
-   btn.textContent='🎵 Intentar reproducir';
-
+function unlock(){const c=document.getElementById('password').value.trim().toLowerCase();if(c==='puff'){document.getElementById('lock').style.display='none';document.getElementById('main').style.display='block';window.scrollTo(0,0);hearts()}else{document.getElementById('wrong').textContent='Ese no es el código. ¡Inténtalo otra vez! 💗'}}
+function toggleMusic(){const m=document.getElementById('music'),b=document.getElementById('musicBtn'),e=document.getElementById('musicError');m.volume=.7;e.textContent='';if(m.paused){m.play().then(()=>{b.textContent='⏸️ Pausar música'}).catch(()=>{b.textContent='🎵 Intentar reproducir';e.textContent='No se pudo reproducir. Comprueba que musica.mp3 esté en la misma carpeta.'})}else{m.pause();b.textContent='🎵 Reproducir música'}}
+function showLetter(){document.getElementById('message').style.display='block';document.getElementById('message').scrollIntoView({behavior:'smooth'})}
+function openGift(){document.getElementById('giftStep1').style.display='block';document.getElementById('giftStep2').style.display='none';document.getElementById('giftModal').style.display='flex'}
+function showAllGifts(){document.getElementById('giftStep1').style.display='none';document.getElementById('giftStep2').style.display='block'}
+function closeGift(){document.getElementById('giftModal').style.display='none'}
+function closeGiftOutside(e){if(e.target===document.getElementById('giftModal'))document.getElementById('giftModal').style.display='none'}
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function hearts(){setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','🌸','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)},600)}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
